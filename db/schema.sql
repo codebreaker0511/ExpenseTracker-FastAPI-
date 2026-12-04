@@ -9,7 +9,7 @@ create table users(
     created_at timestamptz not null default now(), 
 
     constraint valid_email check (length(btrim(email)) > 0), 
-    constraint valid_pswd check (length(btrim(email)) > 0), 
+    constraint valid_pswd check (length(btrim(password_hash)) > 0), 
     constraint trimmed_email check(email = btrim(email))
 );
 
@@ -50,4 +50,3 @@ create table transactions(
 
 create index transactions_user_date_idx
     on transactions (user_id, transaction_date desc, id desc);
-`
