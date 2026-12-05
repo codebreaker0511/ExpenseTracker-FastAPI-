@@ -60,6 +60,7 @@ try:
             ).encode("utf-8") + body_bytes
 
             conn.sendall(response)
+            conn.sendall(response)
 
         finally:
             conn.close()

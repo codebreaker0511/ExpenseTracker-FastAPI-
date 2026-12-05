@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field
 from datetime import date
 from typing import Literal, Annotated
 from decimal import Decimal
-from pydantic import StringConstraints
+from pydantic import StringConstraints, ConfigDict
 
 app = FastAPI()
 
@@ -26,6 +26,15 @@ class Transaction(BaseModel):
     amount: Decimal = Field(gt=0)
     type: Literal["expense", "income"]
     category: str
+    transaction_date: date
+
+
+class TransactionPreview(BaseModel): 
+    model_config = ConfigDict(str_strip_whitespace=True)
+    category_id: int
+    title: str
+    amount: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
+    type: Literal["income",'expense']
     transaction_date: date
 
 @app.get('/')
@@ -64,4 +73,11 @@ def create_transaction(transaction_data: TransactionCreate):
     return{
         "message": "Transaction Created Successfully", 
         "transaction":data
+    }
+
+
+@app.get('/items/{item_id}')
+def get_item(item_id: int):
+    return {
+        "item": item_id
     }
