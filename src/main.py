@@ -32,10 +32,17 @@ class Transaction(BaseModel):
 class TransactionPreview(BaseModel): 
     model_config = ConfigDict(str_strip_whitespace=True)
     category_id: int
-    title: str
+    title: str = Field(min_length=1)
     amount: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
     type: Literal["income",'expense']
     transaction_date: date
+
+@app.post('/preview-transaction', status_code=201)
+def preview_transaction(transaction_data: TransactionPreview):
+    return {
+        "transaction": transaction_data, 
+        "message": "transaction_data created"
+    } 
 
 @app.get('/')
 def home(): 
