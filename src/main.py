@@ -4,6 +4,9 @@ from datetime import date
 from typing import Literal, Annotated
 from decimal import Decimal
 from pydantic import StringConstraints, ConfigDict
+from fastapi import HTTPException
+import time
+import asyncio
 
 app = FastAPI()
 
@@ -88,3 +91,37 @@ def get_item(item_id: int):
     return {
         "item": item_id
     }
+
+@app.get('/slow-sync')
+def slow_sync():
+    time.sleep(8)
+    return {
+        "message": "slow-sync"
+    }
+
+@app.get('/slow-bad')
+async def slow_bad(): 
+    # this blocks the op
+    time.sleep(8)
+    return {
+        "message": 'slow-bad'
+    }
+
+@app.get('/slow-good')
+async def slow_good(): 
+    await asyncio.sleep(8)
+    return {
+        "message": 'slow-good'
+    }
+
+@app.get("/boom")
+def boom():
+    result = 1 / 0
+    return {"result": result}
+
+@app.get('/tea-pot')
+def tea_pot():
+    raise HTTPException(
+        status_code=404, 
+        detail="Not Found"
+    )
