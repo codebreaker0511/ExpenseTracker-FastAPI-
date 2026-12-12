@@ -7,8 +7,28 @@ from pydantic import StringConstraints, ConfigDict
 from fastapi import HTTPException
 import time
 import asyncio
+from database import get_db
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+from fastapi import Depends
 
 app = FastAPI()
+
+
+@app.get('/health')
+def health_check(db: Session = Depends(get_db)):
+    try:
+        db.execute('select 1')
+        return {
+            "status": "ok",
+            "database": "ok"
+        }
+    except:
+        raise HTTPException(
+            status_code=503,
+            detail="Database unavailable"
+        )
+
 
 transactions = []
 nxt_id = 1
@@ -53,11 +73,6 @@ def home():
         "message": "Hi this is Expense Tracker"
     }
 
-@app.get('/health')
-def health():
-    return {
-        "status": "ok"
-    }
 
 @app.get('/hello/{name}')
 def greeting(name: str):
