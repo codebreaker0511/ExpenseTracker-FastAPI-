@@ -11,7 +11,6 @@ router = APIRouter(
     tags=["Income"],
 )
 
-
 @router.post(
     "/",
     response_model=IncomeRead,
