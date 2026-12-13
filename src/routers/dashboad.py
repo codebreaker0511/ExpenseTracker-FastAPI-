@@ -11,7 +11,6 @@ router = APIRouter(
     tags=["Dashboard"],
 )
 
-
 @router.get(
     "/expenses",
     response_model=list[CategoryExpenseTotal],
